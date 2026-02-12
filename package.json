@@ -1,0 +1,32 @@
+{
+  "name": "pattern-maker-office-addin",
+  "version": "1.0.0",
+  "description": "Create beautiful geometric patterns with any shape in PowerPoint",
+  "main": "src/taskpane/taskpane.html",
+  "scripts": {
+    "start": "office-addin-debugging start manifest.xml desktop",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "serve": "http-server -p 3000 -c-1",
+    "dev": "npm run serve"
+  },
+  "keywords": [
+    "Office Add-in",
+    "PowerPoint",
+    "Pattern Maker",
+    "Shapes",
+    "Geometric Patterns"
+  ],
+  "author": "SOFT AND TECH SOLUTIONS",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "office-addin-debugging": "^5.0.0",
+    "office-addin-manifest": "^1.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
