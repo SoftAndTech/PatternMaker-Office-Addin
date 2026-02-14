@@ -5,10 +5,11 @@
   "main": "src/taskpane/taskpane.html",
   "scripts": {
     "start": "office-addin-debugging start manifest.xml desktop",
+    "dev-server": "http-server . -p 3000 --cors -S -C \"C:\\Users\\leva4\\.office-addin-dev-certs\\localhost.crt\" -K \"C:\\Users\\leva4\\.office-addin-dev-certs\\localhost.key\"",
     "stop": "office-addin-debugging stop manifest.xml",
     "validate": "office-addin-manifest validate manifest.xml",
-    "serve": "http-server -p 3000 -c-1",
-    "dev": "npm run serve"
+    "serve": "npm run dev-server",
+    "dev": "npm start"
   },
   "keywords": [
     "Office Add-in",

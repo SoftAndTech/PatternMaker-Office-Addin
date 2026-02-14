@@ -5,58 +5,39 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
 
-  <!-- Add-in ID - Generate a unique GUID for production -->
-  <Id>12345678-1234-1234-1234-123456789abc</Id>
-  <Version>1.0.0.0</Version>
+  <!-- Unique Add-in ID - This prevents collision with other debug environments -->
+  <Id>c9e4817a-2475-4c07-882d-8e41253a9926</Id>
+  <Version>1.0.0.1</Version>
   <ProviderName>SOFT AND TECH SOLUTIONS</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
 
-  <!-- Display Name and Description -->
   <DisplayName DefaultValue="Pattern Maker"/>
   <Description DefaultValue="Create beautiful geometric patterns with any shape in PowerPoint"/>
   
-  <!-- Icon URLs - Update these to your hosted URLs -->
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
   
-  <!-- Support URL -->
-  <SupportUrl DefaultValue="https://www.softandtech.co"/>
+  <SupportUrl DefaultValue="https://www.softandtech.co.in"/>
   
-  <!-- App Domains (if using external resources) -->
   <AppDomains>
     <AppDomain>https://localhost:3000</AppDomain>
   </AppDomains>
 
-  <!-- Hosts - This add-in works with PowerPoint -->
   <Hosts>
     <Host Name="Presentation"/>
   </Hosts>
 
-  <!-- Default Settings -->
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
+    <SourceLocation DefaultValue="https://localhost:3000/src/taskpane/taskpane.html"/>
   </DefaultSettings>
 
-  <!-- Permissions -->
   <Permissions>ReadWriteDocument</Permissions>
 
-  <!-- Version Overrides for Ribbon Customization -->
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
-    
-    <!-- Hosts -->
     <Hosts>
       <Host xsi:type="Presentation">
-        
-        <!-- Form Factor - Desktop -->
         <DesktopFormFactor>
-          
-          <!-- Function File (for commands) -->
-          <FunctionFile resid="Commands.Url"/>
-          
-          <!-- Extension Point - Ribbon Tabs -->
           <ExtensionPoint xsi:type="PrimaryCommandSurface">
-            
-            <!-- Custom Tab -->
             <CustomTab id="PatternMakerTab">
               <Group id="PatternGroup">
                 <Label resid="PatternGroup.Label"/>
@@ -66,7 +47,6 @@
                   <bt:Image size="80" resid="Icon.80x80"/>
                 </Icon>
 
-                <!-- Create Pattern Button -->
                 <Control xsi:type="Button" id="CreatePatternButton">
                   <Label resid="CreatePattern.Label"/>
                   <Supertip>
@@ -79,12 +59,11 @@
                     <bt:Image size="80" resid="Icon.80x80"/>
                   </Icon>
                   <Action xsi:type="ShowTaskpane">
-                    <TaskpaneId>PatternMakerTaskpane</TaskpaneId>
+                    <TaskpaneId>PatternMakerCreator</TaskpaneId>
                     <SourceLocation resid="Taskpane.Url"/>
                   </Action>
                 </Control>
 
-                <!-- Help Button -->
                 <Control xsi:type="Button" id="HelpButton">
                   <Label resid="Help.Label"/>
                   <Supertip>
@@ -96,21 +75,19 @@
                     <bt:Image size="32" resid="Icon.32x32"/>
                     <bt:Image size="80" resid="Icon.80x80"/>
                   </Icon>
-                  <Action xsi:type="ExecuteFunction">
-                    <FunctionName>showHelp</FunctionName>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>PatternMakerHelp</TaskpaneId>
+                    <SourceLocation resid="Help.Url"/>
                   </Action>
                 </Control>
-
               </Group>
               <Label resid="PatternMakerTab.Label"/>
             </CustomTab>
-            
           </ExtensionPoint>
         </DesktopFormFactor>
       </Host>
     </Hosts>
 
-    <!-- Resources -->
     <Resources>
       <bt:Images>
         <bt:Image id="Icon.16x16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
@@ -118,8 +95,8 @@
         <bt:Image id="Icon.80x80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/commands/commands.html"/>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane/taskpane.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/src/taskpane/taskpane.html"/>
+        <bt:Url id="Help.Url" DefaultValue="https://localhost:3000/src/taskpane/help.html"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="PatternMakerTab.Label" DefaultValue="Pattern Maker"/>
@@ -128,10 +105,9 @@
         <bt:String id="Help.Label" DefaultValue="Help"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="CreatePattern.Tooltip" DefaultValue="Select a shape and create circular, square, or custom patterns"/>
-        <bt:String id="Help.Tooltip" DefaultValue="Learn how to use Pattern Maker"/>
+        <bt:String id="CreatePattern.Tooltip" DefaultValue="Open the Pattern Creator side panel"/>
+        <bt:String id="Help.Tooltip" DefaultValue="View tutorials and contact support"/>
       </bt:LongStrings>
     </Resources>
-    
   </VersionOverrides>
 </OfficeApp>
